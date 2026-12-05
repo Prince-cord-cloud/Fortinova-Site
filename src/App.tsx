@@ -2324,49 +2324,49 @@ function About() {
                   }}
                 />
                 {/* Glow blobs */}
-                <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-fgif-amber/40 blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-fgif-green/40 blur-2xl pointer-events-none" />
+                <div className="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-fgif-amber/40 blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-10 -left-10 sm:-bottom-12 sm:-left-12 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-fgif-green/40 blur-2xl pointer-events-none" />
 
                 {/* Top badge */}
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-fgif-amber text-slate-950 text-[9px] font-heading font-bold tracking-widest uppercase shadow-md">
-                    <Sparkles size={10} />
+                <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
+                  <span className="inline-flex items-center gap-0.5 sm:gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-fgif-amber text-slate-950 text-[8px] sm:text-[9px] font-heading font-bold tracking-wider uppercase shadow-md">
+                    <Sparkles size={8} className="sm:w-[10px] sm:h-[10px]" />
                     Open
                   </span>
                 </div>
 
-                {/* Center content */}
-                <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center text-white">
+                {/* Center content — moderate sizing */}
+                <div className="relative z-10 h-full flex flex-col items-center justify-center px-2.5 sm:px-4 text-center text-white">
                   <motion.div
                     animate={{ scale: [1, 1.08, 1] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="w-14 h-14 rounded-full bg-white/15 border border-white/30 backdrop-blur-sm flex items-center justify-center mb-4 group-hover:bg-fgif-amber group-hover:text-slate-950 group-hover:border-fgif-amber transition-all duration-300"
+                    className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white/15 border border-white/30 backdrop-blur-sm flex items-center justify-center mb-2 sm:mb-4 group-hover:bg-fgif-amber group-hover:text-slate-950 group-hover:border-fgif-amber transition-all duration-300"
                   >
-                    <Users size={24} />
+                    <Users size={15} className="sm:w-6 sm:h-6" />
                   </motion.div>
-                  <h4 className="font-heading font-bold text-base leading-snug">
+                  <h4 className="font-heading font-bold text-[11px] sm:text-base leading-tight sm:leading-snug">
                     Join the
                     <br />
                     Executive Board
                   </h4>
-                  <p className="mt-2 text-[11px] text-white/75 leading-snug max-w-[140px]">
+                  <p className="mt-1 sm:mt-2 text-[9px] sm:text-[11px] text-white/75 leading-snug max-w-[105px] sm:max-w-[140px]">
                     We are always looking for passionate leaders.
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 group-hover:bg-white text-white group-hover:text-slate-900 border border-white/30 group-hover:border-white text-[10px] font-heading font-bold tracking-wider uppercase transition-all duration-300">
+                  <span className="mt-2.5 sm:mt-4 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/15 group-hover:bg-white text-white group-hover:text-slate-900 border border-white/30 group-hover:border-white text-[8px] sm:text-[10px] font-heading font-bold tracking-wide sm:tracking-wider uppercase transition-all duration-300">
                     Apply Now
                     <ArrowRight
-                      size={11}
-                      className="group-hover:translate-x-1 transition-transform"
+                      size={9}
+                      className="sm:w-[11px] sm:h-[11px] group-hover:translate-x-1 transition-transform"
                     />
                   </span>
                 </div>
               </div>
 
-              <div className="mt-3.5">
-                <p className="font-heading font-semibold text-fgif-green text-sm leading-tight">
+              <div className="mt-2 sm:mt-3.5">
+                <p className="font-heading font-semibold text-fgif-green text-xs sm:text-sm leading-tight">
                   Join Our Team
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1 leading-snug">
+                <p className="text-[9px] sm:text-[11px] text-slate-500 mt-0.5 sm:mt-1 leading-snug">
                   Make an impact — volunteer with us
                 </p>
               </div>
