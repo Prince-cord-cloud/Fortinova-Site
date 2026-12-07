@@ -4,6 +4,7 @@ import {
   Brain,
   Heart,
   Users,
+  Headphones,
   Shield,
   GraduationCap,
   Cpu,
@@ -3397,11 +3398,21 @@ function Programmes() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {programmes.map((p) => {
-            const ctaLabel = p.link.startsWith('http')
-              ? 'Watch Video'
-              : p.title === 'Specify'
-              ? 'Contact Us'
-              : 'Get Help';
+            // Custom logic for button text and icon
+            let btnText = 'Apply Now';
+            let BtnIcon = ArrowRight;
+
+            if (p.link.startsWith('http')) {
+              btnText = 'Watch Video';
+              BtnIcon = Play;
+            } else if (p.title === 'Specify') {
+              btnText = 'Contact Us';
+            } else if (p.title === 'Crafty') {
+              btnText = 'Apply Now';
+            } else if (p.title === 'The Self-Development Podcast') {
+              btnText = 'Listen Now';
+              BtnIcon = Headphones; // Or use Play
+            }
 
             return (
               <div
@@ -3439,12 +3450,8 @@ function Programmes() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-heading font-semibold text-fgif-purple hover:text-fgif-green transition-colors"
                     >
-                      {p.link.startsWith('http') ? (
-                        <Play size={15} />
-                      ) : (
-                        <ArrowRight size={15} />
-                      )}
-                      {ctaLabel}
+                      <BtnIcon size={15} />
+                      {btnText}
                     </a>
                   )}
                 </div>
@@ -5614,12 +5621,8 @@ export default function App() {
         <About />
         <Objectives />
         <Programmes />
-        <div className="hidden lg:block">
-          <JourneyTimeline />
-        </div>
-        <div className="hidden lg:block">
-          <Values />
-        </div>
+        <JourneyTimeline />
+        <Values />
         <DirectorQuote />
         <BlogSection onReadPost={setSelectedBlogPost} />
         <Contact
