@@ -246,64 +246,68 @@ function BrandEvolutionModal({
                 <X size={18} />
               </button>
 
-              <div className="relative px-6 sm:px-10 py-12 sm:py-14 text-center text-white">
+              <div className="relative px-6 sm:px-10 pt-4 pb-6 sm:pb-8 text-center text-white">
 
-                {/* Badge */}
-                <motion.p
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15, duration: 0.5 }}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-fgif-amber/15 border border-fgif-amber/40 text-fgif-amber font-heading font-semibold text-[10px] sm:text-[11px] tracking-[0.25em] uppercase mb-8"
+
+
+                {/* STAGE 0 — Old Logo fading out (collapses when stage 2 starts) */}
+                <motion.div 
+                  animate={{ 
+                    height: stage >= 2 ? 0 : 'auto', 
+                    opacity: stage >= 2 ? 0 : 1,
+                    marginBottom: stage >= 2 ? 0 : 16
+                  }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  className="relative flex items-center justify-center overflow-hidden h-[120px] sm:h-[140px]"
                 >
-                  <Sparkles size={12} />
-                  Our Story
-                </motion.p>
-
-                {/* STAGE 0 — old name */}
-                <div className="relative h-[80px] sm:h-[90px] flex items-center justify-center">
                   <AnimatePresence mode="wait">
                     {stage === 0 && (
-                      <motion.h2
-                        key="old-name"
-                        initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, y: -20, filter: 'blur(8px)' }}
-                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-white/85"
-                      >
-                        The Preacher Psychologist
-                      </motion.h2>
-                    )}
-                    {stage >= 1 && (
                       <motion.div
-                        key="arrow-stage"
-                        initial={{ opacity: 0, scale: 0.6 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.6 }}
-                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        className="flex items-center gap-3 text-fgif-amber"
+                        key="old-logo"
+                        initial={{ opacity: 0, scale: 0.8, filter: 'blur(8px)' }}
+                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, scale: 1.1, filter: 'blur(12px)' }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative"
                       >
-                        <span className="w-8 h-px bg-fgif-amber/60" />
-                        <Sparkles size={20} />
-                        <span className="w-8 h-px bg-fgif-amber/60" />
+                        <img 
+                          src={logo} 
+                          alt="Fortinova Logo" 
+                          className="w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-2xl opacity-80" 
+                        />
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
 
-                {/* STAGE 2 — new name */}
-                <div className="relative h-[80px] sm:h-[90px] flex items-center justify-center mt-1">
+                {/* STAGE 2 — New Logo revealing with brand name */}
+                <div className="relative mt-2">
                   <AnimatePresence>
                     {stage >= 2 && (
-                      <motion.h2
-                        key="new-name"
-                        initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-heading text-2xl sm:text-4xl font-bold tracking-tight leading-tight bg-gradient-to-r from-fgif-amber via-fgif-amber to-fgif-green bg-clip-text text-transparent"
-                      >
-                        Fortinova Global Impact Foundation
-                      </motion.h2>
+                      <motion.div
+                        key="new-logo-reveal"
+                        initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-col items-center justify-center"
+                      >                        <motion.img
+                          src={logo}
+                          alt="Fortinova Global Impact Foundation"
+                          className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_0_20px_rgba(248,182,54,0.3)]"
+                          animate={{ 
+                            scale: [1, 1.05, 1],
+                          }}
+                          transition={{ 
+                            duration: 3, 
+                            repeat: Infinity, 
+                            ease: "easeInOut" 
+                          }}
+                        />
+                        <h2 className="mt-3 font-heading text-xl sm:text-2xl font-bold tracking-tight leading-tight text-white text-center">
+                          Fortinova <br className="sm:hidden" />
+                          <span className="text-fgif-amber">Global Impact</span> Foundation
+                        </h2>
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -312,12 +316,12 @@ function BrandEvolutionModal({
                 <AnimatePresence>
                   {stage >= 2 && (
                     <motion.p
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: 0.5 }}
-                      className="mt-5 text-sm sm:text-base text-white/70 leading-relaxed max-w-md mx-auto"
+                      transition={{ duration: 0.6, delay: 0.4 }}
+                      className="mt-4 text-sm text-white/70 leading-relaxed max-w-sm mx-auto"
                     >
-                     The name is new. The commitment is not. Same heart. Same mission. A bigger stage —
+                      The name is new. The commitment is not. Same heart, same mission, and a bigger stage: 
                       <span className="text-fgif-amber font-semibold"> inspiring minds</span> and
                       <span className="text-fgif-green font-semibold"> transforming lives</span> across communities.
                     </motion.p>
@@ -565,14 +569,14 @@ const heroSlides = [
     headlineTop: 'Build Skills That',
     headlineHighlight: 'Transform Livelihoods',
     description:
-      'Through entrepreneurship support, vocational training, and financial literacy, we help individuals and families build sustainable incomes — because financial security is a foundation of wellbeing.',
+      'Through entrepreneurship support, vocational training, and financial literacy, we help individuals and families build sustainable incomes - because financial security is a foundation of wellbeing.',
     leftImage: slide5Left,
     rightImage: slide5Right,
     imagePosition: 'object-[center_35%]',
     ctaPrimary: 'Explore Empowerment',
     ctaHref: '#programmes',
-    statNumber: 'Skills',
-    statLabel: 'for Sustainable Futures',
+    statNumber: '',
+    statLabel: '',
   },
   {
     id: 6,
@@ -663,16 +667,16 @@ const values = [
   {
     name: 'Empathy',
     icon: Heart,
-    tagline: 'We feel with you before we act for you.',
-    desc: 'We meet every person with compassion, dignity and understanding.',
+    tagline: 'Understanding precedes action',
+    desc: 'We approach every individual with compassion, dignity, and active understanding.',
     longDesc:
-      'Empathy is where every Fortinova programme begins. Before we design a solution, we listen — to the caregiver who cannot sleep, the young person who feels unseen, the family stretched to breaking point. We believe that real change starts when a person feels truly heard. Our teams are trained in trauma-informed listening, and every programme we build is shaped by the lived experiences of the communities we serve.',
+      'Empathy is the foundation of our work. We prioritize active listening and trauma-informed care. Before designing any intervention, we engage directly with the communities we serve to ensure our solutions are rooted in their lived experiences. Our teams are trained to recognize and respect the diverse emotional realities of the people we support.',
     highlights: [
-      'Trauma-informed listening in every programme',
-      'Community co-design — solutions shaped by lived experience',
-      'Dignity-first language across all communications',
+      'Trauma-informed engagement practices',
+      'Community-led programme design',
+      'Dignity-first communication standards',
     ],
-    stat: { value: '1,100+', label: 'lives reached with care' },
+    stat: { value: '1,100+', label: 'individuals supported' },
     accent: '#673187',
     accentSoft: 'rgba(103,49,135,0.08)',
     image: valueEmpathyImg,
@@ -680,16 +684,16 @@ const values = [
   {
     name: 'Integrity',
     icon: Shield,
-    tagline: 'Our word is our bond — even when no one is watching.',
-    desc: 'We act with honesty, transparency and unwavering ethical standards.',
+    tagline: 'Accountability in every action.',
+    desc: 'We maintain strict transparency, honesty, and ethical standards in all our operations.',
     longDesc:
-      'Integrity is the backbone of trust. Every naira we receive, every hour our volunteers give, every programme we run is documented, audited and reported openly. We refuse shortcuts that compromise dignity, and we hold ourselves to the same standard we ask of our partners. When we say a programme will launch, it launches. When we promise support, it arrives.',
+      'Integrity is essential to maintaining trust with our partners, donors, and communities. We enforce rigorous financial oversight and transparent reporting. Every programme we implement undergoes independent evaluation to ensure that our promises translate into measurable impact. We uphold the highest ethical standards, even when no one is watching.',
     highlights: [
-      'Open financial reporting to all partners and donors',
-      'Independent monitoring & evaluation of every programme',
-      'Ethical review before any community engagement',
+      'Independent financial audits',
+      'Open reporting to donors and partners',
+      'Strict ethical review of all engagements',
     ],
-    stat: { value: '100%', label: 'transparent programme reporting' },
+    stat: { value: '100%', label: 'transparent reporting' },
     accent: '#1e5c3a',
     accentSoft: 'rgba(30,92,58,0.08)',
     image: valueIntegrityImg,
@@ -697,16 +701,16 @@ const values = [
   {
     name: 'Inclusivity',
     icon: Users,
-    tagline: 'Every voice heard. Every person belongs.',
-    desc: 'We create spaces where every voice is heard and every person belongs.',
+    tagline: 'Access for all, without exception.',
+    desc: 'We design our programmes to actively include and serve marginalized populations.',
     longDesc:
-      'Inclusivity is not a policy we tick — it is a practice we live. Our programmes are designed with and for persons with disabilities, incarcerated and transitioning individuals, women and girls, men and boys, and communities that are too often left out of the conversation. We remove barriers to access — physical, digital, cultural and economic — so that no one is invisible.',
+      'Inclusivity requires intentional effort. We systematically remove barriers to access—whether physical, digital, or economic—so that marginalized groups can fully participate in our programmes. We specifically prioritize partnerships with persons with disabilities, justice-involved individuals, and underserved communities to ensure no one is left behind.',
     highlights: [
-      'Accessible venues, materials and digital platforms',
-      'Programmes co-designed with marginalised groups',
-      'Translation and local-language delivery',
+      'Accessible digital and physical spaces',
+      'Programmes co-designed with marginalized groups',
+      'Local language and cultural adaptation',
     ],
-    stat: { value: '9', label: 'underserved communities prioritised' },
+    stat: { value: '9', label: 'priority communities' },
     accent: '#00B83E',
     accentSoft: 'rgba(0,184,62,0.08)',
     image: valueInclusivityImg,
@@ -714,16 +718,16 @@ const values = [
   {
     name: 'Innovation',
     icon: Lightbulb,
-    tagline: 'New tools for old problems — with purpose.',
-    desc: 'We embrace new ideas and technology to solve persistent challenges.',
+    tagline: 'Practical solutions for complex challenges.',
+    desc: 'We use evidence-based technology and new approaches to solve systemic problems.',
     longDesc:
-      "Innovation at Fortinova means asking \"what if?\" before \"we've always done it this way.\" From AI literacy programmes that prepare young people for the digital economy, to mobile mental-health tools that reach remote communities, to data-driven programme design — we use technology and fresh thinking to solve challenges that traditional approaches have left untouched.",
+      'We apply innovation pragmatically. By integrating digital tools, AI literacy, and data-driven strategies, we address challenges that traditional methods fail to reach. We are committed to continuous learning and iteration, ensuring our technological interventions are both effective and sustainable.',
     highlights: [
-      'AI literacy programmes for youth and women',
-      'Digital mental-health tools for remote reach',
-      'Data-driven programme design and iteration',
+      'AI literacy and digital skills training',
+      'Digital tools for remote mental health support',
+      'Data-driven programme iteration',
     ],
-    stat: { value: '8', label: 'innovation-driven impact pillars' },
+    stat: { value: '8', label: 'innovation-driven pillars' },
     accent: '#F8B636',
     accentSoft: 'rgba(248,182,54,0.12)',
     image: valueInnovationImg,
@@ -731,16 +735,16 @@ const values = [
   {
     name: 'Diversity',
     icon: Globe,
-    tagline: 'Different stories, one shared humanity.',
-    desc: 'We celebrate difference and draw strength from varied perspectives.',
+    tagline: 'Strength through varied perspectives.',
+    desc: 'We value diverse backgrounds, cultures, and experiences in our team and our work.',
     longDesc:
-      'Diversity is our strength. We work across cultures, languages, faiths, abilities and generations — and we believe that the best solutions come when different perspectives sit at the same table. Our board, our volunteers and our partners reflect the communities we serve, and we actively seek out voices that are usually missing from the room.',
+      'Diversity drives better outcomes. We build teams and partnerships that reflect the varied cultural, linguistic, and experiential backgrounds of the communities we serve. By actively including underrepresented voices in our leadership and programme design, we ensure our work is relevant, equitable, and comprehensive.',
     highlights: [
-      'Board and team reflecting community diversity',
-      'Cross-cultural programmes and partnerships',
-      'Active inclusion of under-represented voices',
+      'Representative leadership and governance',
+      'Cross-cultural programme delivery',
+      'Targeted inclusion of underrepresented voices',
     ],
-    stat: { value: '3', label: 'core focus populations: men, women, youth' },
+    stat: { value: '3', label: 'primary demographic focus areas' },
     accent: '#673187',
     accentSoft: 'rgba(103,49,135,0.08)',
     image: valueDiversityImg,
@@ -748,16 +752,16 @@ const values = [
   {
     name: 'Resilience',
     icon: Zap,
-    tagline: 'We bend, we adapt, we keep going.',
-    desc: 'We persist with courage through adversity and adapt with purpose.',
+    tagline: 'Adaptability in the face of adversity.',
+    desc: 'We maintain operational stability and focus during difficult circumstances.',
     longDesc:
-      'Resilience is what keeps us standing when funding is tight, when communities face crises, and when progress feels slow. We plan for setbacks, adapt to changing circumstances, and keep showing up — because the people we serve cannot afford for us to give up. Our teams are trained in psychological resilience, and our programmes build it into the communities we work with.',
+      'We operate with long-term sustainability in mind. When faced with funding shortages, community crises, or operational setbacks, we adapt our strategies while maintaining our core mission. We build resilience into our programs and our teams, ensuring we can continue to support our communities regardless of external pressures.',
     highlights: [
-      'Contingency planning in every programme',
-      'Resilience training embedded in youth programmes',
-      'Continuous adaptation based on community feedback',
+      'Contingency planning for all programmes',
+      'Psychological resilience training for staff and youth',
+      'Continuous operational adaptation',
     ],
-    stat: { value: '2025', label: 'founded — and growing every year', plain: true },
+    stat: { value: '2025', label: 'founded and growing', plain: true },
     accent: '#1e5c3a',
     accentSoft: 'rgba(30,92,58,0.08)',
     image: valueResilienceImg,
@@ -765,16 +769,16 @@ const values = [
   {
     name: 'Accountability',
     icon: CheckCircle2,
-    tagline: 'We own our commitments — and measure them.',
-    desc: 'We own our commitments and hold ourselves to measurable results.',
+    tagline: 'Commitments backed by measurable results.',
+    desc: 'We take full ownership of our objectives and track our progress rigorously.',
     longDesc:
-      'Accountability means we do not hide behind good intentions. Every programme has clear targets, every partnership has defined outcomes, and every failure is documented and learned from. We report to our donors, our partners and — most importantly — the communities we serve. If we say we will reach 1,000 children, we measure and report every single one.',
+      'Accountability means we measure what we promise. Every initiative has defined goals and is subject to independent monitoring. We actively solicit feedback from the communities we serve and adjust our methods based on their input. We report our successes and our setbacks transparently to maintain the trust placed in us.',
     highlights: [
-      'Public programme reports and impact metrics',
-      'Community feedback loops on every initiative',
-      'Independent audits of finances and outcomes',
+      'Public impact reports',
+      'Continuous community feedback loops',
+      'Independent outcome evaluations',
     ],
-    stat: { value: '100+', label: 'caregivers trained and tracked' },
+    stat: { value: '100+', label: 'caregivers monitored and supported' },
     accent: '#F8B636',
     accentSoft: 'rgba(248,182,54,0.12)',
     image: valueAccountabilityImg,
@@ -782,16 +786,16 @@ const values = [
   {
     name: 'Excellence',
     icon: Award,
-    tagline: 'Nothing less than our best — every time.',
-    desc: 'We pursue the highest standard in everything we do — without compromise.',
+    tagline: 'High standards, consistently applied.',
+    desc: 'We deliver quality services and hold ourselves to the highest professional standards.',
     longDesc:
-      'Excellence is not perfectionism — it is the discipline of doing the best we can with what we have, and then improving. From the quality of our counselling to the clarity of our reports to the warmth of our community events, we hold ourselves to a high standard because the people we serve deserve nothing less. We benchmark, we learn, and we raise the bar.',
+      'Excellence is a discipline. We prioritize continuous professional development for our staff and maintain rigorous quality benchmarks for all our programmes. We review our performance annually, learn from our challenges, and consistently raise the standard of care and support we provide to our communities.',
     highlights: [
-      'Continuous professional development for all staff',
-      'Quality benchmarks on every programme',
-      'Annual review and improvement cycle',
+      'Continuous professional development',
+      'Rigorous quality assurance protocols',
+      'Annual performance reviews',
     ],
-    stat: { value: '24/7', label: 'free confidential support standard' },
+    stat: { value: '24/7', label: 'service availability' },
     accent: '#00B83E',
     accentSoft: 'rgba(0,184,62,0.08)',
     image: valueExcellenceImg,
@@ -930,7 +934,7 @@ const trustees = [
   {
     name: 'Goodluck Afemikhe',
     role: 'Board Member & Acting Secretary',
-    title: 'Aspiring Legal Practitioner & Community Advocate',
+    title: 'Acting Secretary & Community Advocate',
     image: personGoodluck,
     longBio:
       'Goodluck is a passionate, determined, and growth-oriented individual deeply committed to continuous learning, personal development, and creating positive change in society. With a strong foundation in Leadership, Education, and Community development, he is driven by a clear vision: to become a distinguished legal practitioner. His passion lies in justice, fairness, equity, and leveraging the law as a powerful instrument to defend the rights of the vulnerable, uphold human dignity, and build a more just society for all.',
@@ -1027,7 +1031,7 @@ const programmes = [
     tag: 'Caregiver Training',
     title: 'Amplify',
     subtitle: 'Empowering caregivers to safeguard children’s mental health',
-    desc: 'Trains parents and caregivers to recognise mental health needs early, reduce trauma, and raise emotionally healthy children.',
+    desc: 'Children are shaped more by what we leave in them than by what we give them. Amplify is a comprehensive training programme designed for parents and caregivers. We equip them with trauma-informed skills to recognize early signs of mental health needs, mitigate the impact of trauma, and foster emotionally healthy environments that allow children to thrive.',
     impact: '100+ Caregivers Reached',
     link: 'https://youtu.be/psMoWDdcpSA',
     accent: 'bg-fgif-purple',
@@ -1036,30 +1040,50 @@ const programmes = [
     tag: 'Youth Resilience',
     title: 'Modify',
     subtitle: 'Building resilient young minds',
-    desc: 'Equips children and youth with emotional tools, life skills, and confidence to face challenges without harmful coping mechanisms.',
+    desc: 'Early intervention is critical for long-term well-being. Modify is a school-based initiative that provides children and youth with essential emotional tools, practical life skills, and unwavering confidence. We empower young people to navigate life’s challenges constructively, reducing the reliance on harmful coping mechanisms and building a foundation for lifelong resilience.',
     impact: '1,000+ Children Reached',
     link: 'https://youtube.com/shorts/DCTGabuCurs?feature=share',
     accent: 'bg-fgif-green',
   },
-{
+  {
     tag: 'Specialised Support',
     title: 'Specify',
-    subtitle: 'Restoring hope for those often left behind',
-    desc: 'For people with disabilities, those in incarceration, and other specialised groups, Specify challenges the idea that life is limited — affirming that every person can still dream, grow and fulfil purpose.',
-    impact: 'Inception — Launching Soon',
+    subtitle: 'Restoring hope for those often left behind.',
+    desc: 'For individuals with disabilities, those experiencing incarceration, and other specialized groups, society often places limits on what is possible. Specify challenges these boundaries. We provide targeted, dignity-first support and advocacy, affirming that every person possesses the inherent right to dream, grow, and fulfill their unique purpose.',
+    impact: 'Inception: Launching Soon',
     link: '#contact',
     accent: 'bg-fgif-amber',
     status: 'Coming Soon',
   },
+    {
+    tag: 'Youth Skills & Empowerment',
+    title: 'Crafty',
+    subtitle: 'Turning creativity into skills, and skills into opportunities.',
+    desc: 'CRAFTY equips teenagers with free, practical training in graphic design, branding, and visual communication. We nurture creative talent, build digital skills, and empower young people to turn their ideas into valuable opportunities. Participants who successfully complete the programme receive certificates of completion.',
+    impact: 'Free Training | Certification',
+    link: '#contact',
+    accent: 'bg-fgif-amber',
+    status: 'New',
+  },
   {
+    tag: 'Self-Development Podcast',
+    title: 'The Self-Development Podcast',
+    subtitle: 'Reshaping perspectives. Reprogramming minds. Transforming lives.',
+    desc: 'Taking transformation beyond physical boundaries, our podcast delivers thought-provoking conversations, psychological insights, and practical lessons to inspire self-awareness, challenge limiting beliefs, and encourage positive behavioural change. Making personal growth and psychological education accessible to everyone, everywhere.',
+    impact: 'Available Everywhere',
+    link: '#contact',
+    accent: 'bg-fgif-green',
+  },
+ {
     tag: '24/7 Crisis Support',
     title: 'Free Counselling',
     subtitle: 'Accessible support in moments of crisis',
-    desc: 'Confidential emotional support available free of charge—because timely care can be the difference between despair and hope.',
+    desc: 'With over 720,000 lives lost to suicide globally each year, accessible mental health care is not a luxury; it is a necessity. Our Free Counselling service offers confidential, stigma-free emotional support at no cost. We ensure that timely, compassionate care is available 24/7, providing a critical lifeline between despair and survival.',
     impact: 'Free & Confidential',
     link: '#contact',
     accent: 'bg-fgif-crimson',
   },
+  
 ];
 
 const navLinks = [
@@ -1695,17 +1719,6 @@ function Hero({
                 </a>
 
                 <div className="animate-hero-blur delay-6 flex items-center gap-3.5">
-                  <div className="avatar-stack flex -space-x-2.5">
-                    <span className="w-10 h-10 rounded-full border-2 border-fgif-green-dark bg-fgif-purple flex items-center justify-center text-xs font-bold">
-                      MO
-                    </span>
-                    <span className="w-10 h-10 rounded-full border-2 border-fgif-green-dark bg-fgif-green flex items-center justify-center text-xs font-bold">
-                      LS
-                    </span>
-                    <span className="w-10 h-10 rounded-full border-2 border-fgif-green-dark bg-fgif-amber text-slate-950 flex items-center justify-center text-xs font-bold">
-                      TB
-                    </span>
-                  </div>
                   <div>
                     <p className="font-heading font-bold text-lg leading-none text-white">
                       {slide.statNumber}
@@ -1721,18 +1734,59 @@ function Hero({
 
       {/* Right-Edge Vertical Social Strip */}
       <div className="hidden lg:flex flex-col items-center gap-3 absolute right-6 top-1/2 -translate-y-1/2 z-20">
-        {['f', 'x', 'in'].map((item) => (
-          <a
-            key={item}
-            href="#contact"
-            aria-label={item}
-            className="w-9 h-9 rounded-full bg-white/15 hover:bg-fgif-amber hover:text-slate-950 backdrop-blur-md border border-white/20 flex items-center justify-center text-xs font-bold uppercase transition-all"
-          >
-            {item}
-          </a>
-        ))}
-        <div className="w-[1px] h-10 bg-white/30 my-1" />
-        <span className="[writing-mode:vertical-rl] text-[11px] tracking-widest uppercase text-white/75">
+        {/* Facebook */}
+        <motion.a
+          href="https://www.facebook.com/profile.php?id=61576888190730"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Facebook"
+          whileHover={{ scale: 1.15, rotate: 6 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#1877F2] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-colors duration-300 shadow-lg"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+        </motion.a>
+
+        {/* Instagram */}
+        <motion.a
+          href="https://www.instagram.com/fortinovafoundation"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Instagram"
+          whileHover={{ scale: 1.15, rotate: -6 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 shadow-lg"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+          </svg>
+        </motion.a>
+
+        {/* X (Twitter) */}
+        <motion.a
+          href="https://x.com/360TPP"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="X (Twitter)"
+          whileHover={{ scale: 1.15, rotate: -6 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-10 h-10 rounded-full bg-white/10 hover:bg-black text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-colors duration-300 shadow-lg"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+          </svg>
+        </motion.a>
+
+        <motion.div 
+          initial={{ height: 0 }}
+          animate={{ height: 40 }}
+          transition={{ duration: 1, delay: 1.5 }}
+          className="w-[1px] bg-white/30 my-1" 
+        />
+        
+        <span className="[writing-mode:vertical-rl] text-[11px] tracking-widest uppercase text-white/75 font-semibold">
           Join Social
         </span>
       </div>
@@ -2260,7 +2314,7 @@ function About() {
             </h3>
             <p className="mt-3 text-slate-600 leading-relaxed">
               Our Board of Trustees provides strategic direction, governance and institutional
-              oversight — ensuring our commitment to mental health equity and human well-being.
+              oversight - ensuring our commitment to mental health equity and human well-being.
             </p>
           </motion.div>
 
@@ -2332,7 +2386,7 @@ function About() {
               Executive Leadership
             </p>
             <h3 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Turning Strategy Into Daily Action.
+              Turning Strategy Into Daily Action
             </h3>
             <p className="mt-3 text-slate-600 leading-relaxed">
               Our Executive Team manages day-to-day operations, leads programme delivery, and
@@ -3198,10 +3252,10 @@ function Objectives() {
             className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
           >
             Eight{' '}
-            <span className="bg-gradient-to-r from-fgif-amber via-fgif-amber to-fgif-green bg-clip-text text-transparent">
+            <span className="text-fgif-amber">
               illustrated
             </span>{' '}
-            areas of impact.
+            areas of impact
           </motion.h2>
 
           <motion.p
@@ -3301,7 +3355,7 @@ function Programmes() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {programmes.map((p) => {
             const ctaLabel = p.link.startsWith('http')
               ? 'Watch Video'
@@ -3312,11 +3366,11 @@ function Programmes() {
             return (
               <div
                 key={p.title}
-                className="rounded-3xl bg-white border border-slate-100 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                className="rounded-3xl bg-white border border-slate-100 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col h-full"
               >
-                <div>
+                <div className="flex-1 flex flex-col">
                   <span
-                    className={`inline-block px-3.5 py-1 rounded-full text-xs font-semibold text-white ${p.accent}`}
+                    className={`inline-block px-3.5 py-1 rounded-full text-xs font-semibold text-white ${p.accent} self-start`}
                   >
                     {p.tag}
                   </span>
@@ -3325,7 +3379,7 @@ function Programmes() {
                   <p className="text-sm text-slate-600 leading-relaxed mt-4">{p.desc}</p>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between mt-auto">
                   <span className="text-xs font-bold text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full">
                     {p.impact}
                   </span>
@@ -3773,8 +3827,8 @@ function Values() {
               className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
             >
               Eight values.{' '}
-              <span className="bg-gradient-to-r from-fgif-amber via-fgif-amber to-fgif-green bg-clip-text text-transparent">
-                One operating system.
+              <span className="text-fgif-amber">
+                One operating system
               </span>
             </motion.h2>
 
@@ -3783,8 +3837,8 @@ function Values() {
               custom={2}
               className="mt-5 text-white/70 text-base sm:text-lg leading-relaxed max-w-2xl"
             >
-              These are the principles that shape every decision, partnership and programme —
-              the invisible architecture behind everything Fortinova does. Scroll to meet each one.
+              These are the principles that shape every decision, partnership and programme. 
+              They form the invisible architecture behind everything Fortinova does. Scroll to meet each one.
             </motion.p>
           </motion.div>
 
@@ -3991,7 +4045,7 @@ function DirectorQuote() {
             Leadership Voices
           </p>
           <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white leading-tight">
-            In their <span className="text-fgif-amber">own words</span>.
+            In their <span className="text-fgif-amber">own words</span>
           </h2>
         </motion.div>
 
@@ -4202,7 +4256,35 @@ const journeyMilestones = [
 function JourneyTimeline() {
   const [revealed, setRevealed] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Drag to scroll handlers
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (!scrollRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const onMouseLeave = () => {
+    setIsDragging(false);
+  };
+
+  const onMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2; // Multiplier for scroll speed
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -4291,8 +4373,8 @@ function JourneyTimeline() {
             className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.05] tracking-tight"
           >
             From Vision to Impact:{' '}
-            <span className="bg-gradient-to-r from-[#E6B325] via-[#B8332F] to-[#1B6FA8] bg-clip-text text-transparent">
-              Our Journey of Transformation.
+            <span className="text-fgif-purple">
+              Our Journey of Transformation
             </span>
           </motion.h2>
 
@@ -4309,14 +4391,9 @@ function JourneyTimeline() {
         </div>
 
         {/* ---------- SCROLL CONTROLS (always visible) ---------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 12 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: revealed ? 0.55 : 0 }}
-          className="flex items-center justify-between gap-3 mb-6"
-        >
+        <div className="flex items-center justify-between gap-3 mb-6">
           <p className="text-[10px] sm:text-xs font-heading font-bold tracking-[0.2em] uppercase text-slate-400">
-            Scroll the timeline →
+            Drag or scroll the timeline
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -4348,14 +4425,21 @@ function JourneyTimeline() {
               <ChevronRight size={18} />
             </button>
           </div>
-        </motion.div>
-
+        </div>
+        
         {/* ---------- HORIZONTAL SCROLLABLE ROADMAP ---------- */}
         <div
           id="journey-scroll"
-          className="relative overflow-x-auto overflow-y-visible pb-4 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full"
+          ref={scrollRef}
+          onMouseDown={onMouseDown}
+          onMouseLeave={onMouseLeave}
+          onMouseUp={onMouseUp}
+          onMouseMove={onMouseMove}
+          className={`relative overflow-x-auto overflow-y-visible pb-4 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full ${
+            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
         >
-          <div className="min-w-[1600px] relative pt-6 pb-2">
+          <div className="min-w-[1600px] relative pt-6 pb-2 select-none">
 
             {/* ============ TOP CALLOUTS (odd-numbered milestones) ============ */}
             <div
@@ -4827,10 +4911,10 @@ function Contact({
                 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
               >
                 Join Us in{' '}
-                <span className="bg-gradient-to-r from-fgif-amber via-fgif-amber to-fgif-green bg-clip-text text-transparent">
+                <span className="text-fgif-amber">
                   Transforming Lives
                 </span>
-                .
+                
               </motion.h2>
 
               <motion.p
@@ -5363,7 +5447,7 @@ function BlogSection({ onReadPost }: { onReadPost: (post: any) => void }) {
               Latest Insights
             </p>
             <h2 className="font-heading text-3xl sm:text-5xl font-bold text-slate-900">
-              Stories of Impact.
+              Stories of Impact
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
               Read the latest news, mental health insights, and community stories straight from the Fortinova team.
