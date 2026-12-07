@@ -1074,9 +1074,12 @@ const navLinks = [
       { label: 'Leadership Voices', href: '#leadership-voices' },
       { label: 'Who We Serve', href: '#who-we-serve' },
       { label: 'Objectives', href: '#objectives' },
+      { label: 'Values', href: '#values' },
     ]
   },
   { label: 'Programmes', href: '#programmes' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -1288,15 +1291,36 @@ className={`relative z-40 transition-colors duration-300 ${
               </div>
             </a>
 
-            <button
+            <motion.button
               type="button"
               onClick={onOpenDonate}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fgif-crimson hover:bg-fgif-crimson/90 text-white font-heading font-semibold text-sm shadow-lg shadow-fgif-crimson/25 transition-all"
+              animate={{
+                scale: [1, 1.05, 1, 1.05, 1, 1],
+                boxShadow: [
+                  "0px 0px 0px 0px rgba(163, 59, 73, 0)", 
+                  "0px 0px 15px 4px rgba(163, 59, 73, 0.6)", 
+                  "0px 0px 0px 0px rgba(163, 59, 73, 0)"
+                ]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                repeatDelay: 1,
+                ease: "easeInOut"
+              }}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-sm relative overflow-hidden"
               aria-label="Donate to Fortinova"
             >
-              <Heart size={14} fill="currentColor" />
-              Donate
-            </button>
+              {/* Subtle Shimmer Sweep */}
+              <motion.span
+                className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
+                animate={{ x: ['-100%', '200%'] }}
+                transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+              />
+
+              <Heart size={14} fill="currentColor" className="relative z-10" />
+              <span className="relative z-10">Donate</span>
+            </motion.button>
 
             <a
               href="#about"
@@ -1326,7 +1350,7 @@ className={`relative z-40 transition-colors duration-300 ${
               exit={{ height: 0, opacity: 0 }}
               className="lg:hidden bg-white border-t border-slate-100 overflow-hidden mt-3"
             >
-              <div className="px-6 py-5 flex flex-col gap-3.5">
+              <div className="px-5 py-3 flex flex-col gap-1.5 max-h-[75vh] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {navLinks.map((l) => (
                   <div key={l.label} className="flex flex-col">
                     <a
@@ -1344,14 +1368,14 @@ className={`relative z-40 transition-colors duration-300 ${
                         };
                         setTimeout(scrollTo, 300);
                       }}
-                      className="text-slate-800 font-semibold hover:text-fgif-green transition-colors py-2 text-base"
+                      className="text-slate-800 font-semibold hover:text-fgif-green transition-colors py-1.5 text-[15px]"
                     >
                       {l.label}
                     </a>
                     
                     {/* Mobile Sub-menu */}
                     {l.dropdown && (
-                      <div className="flex flex-col pl-4 border-l-2 border-slate-100 gap-1 mb-2">
+                      <div className="flex flex-col pl-4 border-l-2 border-slate-100 gap-0.5 mb-1 mt-1">
                         {l.dropdown.map((sub) => (
                           <a
                             key={sub.label}
@@ -1368,7 +1392,7 @@ className={`relative z-40 transition-colors duration-300 ${
                               };
                               setTimeout(scrollTo, 300);
                             }}
-                            className="text-slate-500 text-sm font-medium hover:text-fgif-purple transition-colors py-1.5"
+                            className="text-slate-500 text-[13px] font-medium hover:text-fgif-purple transition-colors py-1"
                           >
                             {sub.label}
                           </a>
@@ -1377,40 +1401,71 @@ className={`relative z-40 transition-colors duration-300 ${
                     )}
                   </div>
                 ))}
-                <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpen(false);
-                      onOpenDonate?.();
-                    }}
-                    className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-sm shadow-md shadow-fgif-crimson/25 hover:brightness-110 transition"
+
+                
+                                    {/* Phone Number Button */}
+                  <a 
+                    href="tel:+2349078957337" 
+                    className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 text-slate-800 font-heading font-semibold text-sm border border-slate-200 hover:bg-slate-200 transition"
                   >
-                    <Heart size={15} fill="currentColor" />
-                    Donate Now
-                  </button>
-                  <a href="tel:+2349078957337" className="text-sm font-semibold text-fgif-green-dark">
+                    <Phone size={15} className="text-fgif-green" />
                     (+234) 90-789-57337
                   </a>
-                  <a
-                    href="#about"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpen(false);
-                      setTimeout(() => {
-                        const el = document.getElementById('about');
-                        if (!el) return;
-                        const y =
-                          el.getBoundingClientRect().top + window.scrollY - 100;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }, 300);
-                    }}
-                    className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-fgif-purple to-fgif-green text-white font-semibold text-sm"
-                  >
-                    Explore More <ArrowRight size={16} />
-                  </a>
-                </div>
-              </div>
+
+                  {/* Explore & Donate Row */}
+                  <div className="flex items-center gap-2">
+                    <a
+                      href="#about"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setOpen(false);
+                        setTimeout(() => {
+                          const el = document.getElementById('about');
+                          if (!el) return;
+                          const y = el.getBoundingClientRect().top + window.scrollY - 100;
+                          window.scrollTo({ top: y, behavior: 'smooth' });
+                        }, 300);
+                      }}
+                      className="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-full bg-gradient-to-r from-fgif-purple to-fgif-green text-white font-heading font-semibold text-[13px] whitespace-nowrap"
+                    >
+                      Explore More <ArrowRight size={14} />
+                    </a>
+
+                    {/* Animated Donate Button */}
+                    <motion.button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        onOpenDonate?.();
+                      }}
+                      animate={{
+                        scale: [1, 1.05, 1, 1.05, 1, 1],
+                        boxShadow: [
+                          "0px 0px 0px 0px rgba(163, 59, 73, 0)", 
+                          "0px 0px 15px 4px rgba(163, 59, 73, 0.6)", 
+                          "0px 0px 0px 0px rgba(163, 59, 73, 0)"
+                        ]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        repeatDelay: 1,
+                        ease: "easeInOut"
+                      }}
+                      className="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-[13px] whitespace-nowrap relative overflow-hidden"
+                    >
+                      {/* Subtle Shimmer Sweep */}
+                      <motion.span
+                        className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
+                        animate={{ x: ['-100%', '200%'] }}
+                        transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+                      />
+                      
+                      <Heart size={14} fill="currentColor" className="relative z-10" />
+                      <span className="relative z-10">Donate</span>
+                    </motion.button>
+                  </div>
+                              </div>
             </motion.nav>
           )}
         </AnimatePresence>
@@ -5005,6 +5060,7 @@ function Footer() {
                 { label: 'Objectives', href: '#objectives' },
                 { label: 'Programmes', href: '#programmes' },
                 { label: 'Values', href: '#values' },
+                { label: 'Blog', href: '#blog' },
                 { label: 'Contact', href: '#contact' },
               ].map((l) => (
                 <a
@@ -5188,6 +5244,179 @@ function AnniversaryModal({
   );
 }
 
+// ---------- BLOG MODAL ----------
+function BlogModal({ post, onClose }: { post: any | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!post) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [post, onClose]);
+
+  return (
+    <AnimatePresence>
+      {post && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 z-[150] bg-slate-900/70 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[151] flex items-center justify-center p-3 sm:p-6 pointer-events-none"
+          >
+            <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl pointer-events-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <button
+                onClick={onClose}
+                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center transition"
+              >
+                <X size={18} />
+              </button>
+              
+              <div className="w-full h-64 sm:h-80 relative">
+                <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="inline-block px-3 py-1 rounded-full bg-fgif-amber text-slate-950 text-[10px] font-heading font-bold uppercase tracking-wider mb-3">
+                    {post.category}
+                  </span>
+                  <h2 className="font-heading text-2xl sm:text-4xl font-bold text-white leading-tight">
+                    {post.title}
+                  </h2>
+                </div>
+              </div>
+              
+              <div className="p-6 sm:p-10">
+                <div className="flex items-center gap-4 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-6 pb-6 border-b border-slate-100">
+                  <span>{post.date}</span>
+                  <span>•</span>
+                  <span>{post.author}</span>
+                </div>
+                <div className="prose prose-slate max-w-none prose-p:leading-relaxed prose-a:text-fgif-purple">
+                  {post.content.split('\n\n').map((paragraph: string, idx: number) => (
+                    <p key={idx} className="mb-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// ---------- BLOG SECTION ----------
+const blogPosts = [
+  {
+    id: 'b1',
+    title: 'Understanding Caregiver Trauma and Burnout',
+    category: 'Mental Health',
+    date: 'May 15, 2026',
+    author: 'Marvellous Ojinkeya',
+    image: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?q=80&w=1000&auto=format&fit=crop', // Replace with your image
+    excerpt: 'Caregivers give so much of themselves that they often forget to care for their own minds. Here is how we can support them.',
+    content: 'Caregivers are the backbone of our communities, but they carry heavy emotional loads. When we talk about mental health, we often focus on the children or the vulnerable populations, but rarely on the parents and caregivers who support them.\n\nThe truth is, trauma is contagious. When you care for someone who has experienced trauma, you absorb some of that pain. This is why our Amplify programme doesn\'t just teach caregivers how to help their children; it creates a safe space for them to process their own emotions.\n\nIf you are a caregiver, remember that you cannot pour from an empty cup. Taking time for your own mental well-being isn\'t selfish—it is a necessary part of being able to care for others.',
+  },
+  {
+    id: 'b2',
+    title: 'The Future of AI for Underserved Communities',
+    category: 'Technology',
+    date: 'April 28, 2026',
+    author: 'Favour Anaebo',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop', // Replace with your image
+    excerpt: 'We are introducing AI literacy to students who have never used a computer. Here is why it matters for the future.',
+    content: 'Artificial Intelligence is not just for tech hubs in Silicon Valley. It is the future of work, education, and healthcare worldwide. But if we are not careful, the digital divide will widen, leaving vulnerable communities further behind.\n\nOur AI Education Initiative was born out of a simple question: How do we prepare youth who don\'t have access to computers for a world where AI is everywhere?\n\nThe answer is early exposure, intentional mentorship, and practical, hands-on learning. We are breaking down the barriers to entry so that young people in underserved communities understand that they have a place in the digital economy.',
+  },
+  {
+    id: 'b3',
+    title: 'Breaking the Stigma: Why We Talk About Suicide',
+    category: 'Advocacy',
+    date: 'March 10, 2026',
+    author: 'Tunani Jude Bulus',
+    image: 'https://images.unsplash.com/photo-1473186578172-c141e6798cf4?q=80&w=1000&auto=format&fit=crop', // Replace with your image
+    excerpt: 'With over 720,000 lives lost to suicide worldwide each year, silence is no longer an option. Here is how we approach prevention.',
+    content: 'Silence is dangerous. For too long, mental health has been treated as a taboo subject, something to be hidden away. But when we refuse to talk about suicide, we create a barrier for those who are struggling to reach out for help.\n\nFortinova\'s 24/7 free counselling initiative was created precisely because we believe that timely, confidential support can be the difference between despair and survival.\n\nEvery conversation we start, every stigma we break, is a step toward a world where mental health is treated with the same urgency and compassion as physical health. We cannot afford to stay silent.',
+  }
+];
+
+function BlogSection({ onReadPost }: { onReadPost: (post: any) => void }) {
+  return (
+    <section id="blog" className="py-24 bg-slate-50 relative overflow-hidden">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="max-w-2xl">
+            <p className="text-fgif-purple font-semibold text-sm tracking-wider uppercase mb-2">
+              Latest Insights
+            </p>
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold text-slate-900">
+              Stories of Impact.
+            </h2>
+            <p className="mt-4 text-slate-600 leading-relaxed">
+              Read the latest news, mental health insights, and community stories straight from the Fortinova team.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {blogPosts.map((post, i) => (
+            <motion.article
+              key={post.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
+              onClick={() => onReadPost(post)}
+            >
+              <div className="relative h-56 overflow-hidden">
+                <img 
+                  src={post.image} 
+                  alt={post.title} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/90 backdrop-blur text-slate-900 text-[10px] font-heading font-bold uppercase tracking-wider shadow-sm">
+                    {post.category}
+                  </span>
+                </div>
+              </div>
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex items-center gap-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-3">
+                  <span>{post.date}</span>
+                </div>
+                <h3 className="font-heading text-xl font-bold text-slate-900 leading-snug group-hover:text-fgif-purple transition-colors mb-3">
+                  {post.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+                  {post.excerpt}
+                </p>
+                <div className="flex items-center gap-2 text-sm font-heading font-semibold text-fgif-purple mt-auto">
+                  Read Article
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ---------- APP ----------
 export default function App() {
   const [navForceHidden, setNavForceHidden] = useState(false);
@@ -5195,6 +5424,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [evolutionOpen, setEvolutionOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
+  const [selectedBlogPost, setSelectedBlogPost] = useState<any | null>(null);
 
   useEffect(() => {
     const MIN_DISPLAY_MS = 1000; // loader stays up at least 1 second
@@ -5266,6 +5496,7 @@ export default function App() {
           <Values />
         </div>
         <DirectorQuote />
+        <BlogSection onReadPost={setSelectedBlogPost} />
         <Contact
           donateOpen={donateOpen}
           onOpenDonate={() => setDonateOpen(true)}
@@ -5287,6 +5518,11 @@ export default function App() {
       <DonationModal
         open={donateOpen}
         onClose={() => setDonateOpen(false)}
+      />
+
+      <BlogModal
+        post={selectedBlogPost}
+        onClose={() => setSelectedBlogPost(null)}
       />
     </div>
   );
