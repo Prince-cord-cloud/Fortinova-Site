@@ -1427,7 +1427,7 @@ className={`relative z-40 transition-colors duration-300 ${
                 ))}
 
                 
-                                    {/* Phone Number Button */}
+{/* Phone Button */}
                   <a 
                     href="tel:+2349078957337" 
                     className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-slate-100 text-slate-800 font-heading font-semibold text-sm border border-slate-200 hover:bg-slate-200 transition"
@@ -1436,8 +1436,8 @@ className={`relative z-40 transition-colors duration-300 ${
                     (+234) 90-789-57337
                   </a>
 
-                  {/* Explore & Donate Row */}
-                  <div className="flex items-center gap-2">
+                  {/* Explore & Donate Row (Side-by-Side) */}
+                  <div className="flex flex-row items-center gap-2 w-full">
                     <a
                       href="#about"
                       onClick={(e) => {
@@ -1450,7 +1450,7 @@ className={`relative z-40 transition-colors duration-300 ${
                           window.scrollTo({ top: y, behavior: 'smooth' });
                         }, 300);
                       }}
-                      className="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-full bg-gradient-to-r from-fgif-purple to-fgif-green text-white font-heading font-semibold text-[13px] whitespace-nowrap"
+                      className="flex-1 w-1/2 inline-flex justify-center items-center gap-1.5 px-2 py-2.5 rounded-full bg-gradient-to-r from-fgif-purple to-fgif-green text-white font-heading font-semibold text-[12px] whitespace-nowrap"
                     >
                       Explore More <ArrowRight size={14} />
                     </a>
@@ -1463,7 +1463,7 @@ className={`relative z-40 transition-colors duration-300 ${
                         onOpenDonate?.();
                       }}
                       animate={{
-                        scale: [1, 1.05, 1, 1.05, 1, 1],
+                        scale: [1, 1.03, 1, 1.03, 1, 1],
                         boxShadow: [
                           "0px 0px 0px 0px rgba(163, 59, 73, 0)", 
                           "0px 0px 15px 4px rgba(163, 59, 73, 0.6)", 
@@ -1476,7 +1476,7 @@ className={`relative z-40 transition-colors duration-300 ${
                         repeatDelay: 1,
                         ease: "easeInOut"
                       }}
-                      className="flex-1 inline-flex justify-center items-center gap-1.5 px-3 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-[13px] whitespace-nowrap relative overflow-hidden"
+                      className="flex-1 w-1/2 inline-flex justify-center items-center gap-1.5 px-2 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-[12px] whitespace-nowrap relative overflow-hidden"
                     >
                       {/* Subtle Shimmer Sweep */}
                       <motion.span
@@ -1489,8 +1489,8 @@ className={`relative z-40 transition-colors duration-300 ${
                       <span className="relative z-10">Donate</span>
                     </motion.button>
                   </div>
-                              </div>
-            </motion.nav>
+                </div>
+                </motion.nav>
           )}
         </AnimatePresence>
       </motion.div>
@@ -1502,9 +1502,11 @@ className={`relative z-40 transition-colors duration-300 ${
 function Hero({
   onInteract,
   onOpenAnniversary,
+  onOpenDonate,
 }: {
   onInteract: () => void;
   onOpenAnniversary: () => void;
+  onOpenDonate: () => void;
 }) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -1678,11 +1680,11 @@ function Hero({
         </motion.div>
       </AnimatePresence>
 
-      {/* Hero Foreground Content */}
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-44 sm:pt-48 pb-24">
+            {/* Hero Foreground Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-44 sm:pt-48 pb-24">
         <div className="max-w-3xl">
           <AnimatePresence mode="wait">
-                        <motion.div
+            <motion.div
               key={slide.id}
               initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
@@ -1707,17 +1709,54 @@ function Hero({
                 {slide.description}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-6">
-                <a
-                  href={slide.ctaHref}
-                  className="animate-hero-scale delay-5 group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-fgif-green to-fgif-purple hover:brightness-110 border border-white/25 text-white font-heading font-semibold text-sm shadow-xl transition-all"
-                >
-                  <span>{slide.ctaPrimary}</span>
-                  <span className="animate-cta-pulse w-9 h-9 rounded-full bg-fgif-amber text-slate-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                    <ArrowRight size={16} />
-                  </span>
-                </a>
+              <div className="mt-9 flex flex-col gap-6">
+                
+                {/* Row 1: Buttons (Side by Side) */}
+                <div className="flex flex-row items-center gap-3 w-full">
+                  {/* Main CTA */}
+                  <a
+                    href={slide.ctaHref}
+                    className="animate-hero-scale delay-5 group flex-1 sm:flex-none inline-flex justify-center sm:justify-start items-center gap-2 sm:gap-3 pl-4 sm:pl-6 pr-2 py-2.5 rounded-full bg-gradient-to-r from-fgif-green to-fgif-purple hover:brightness-110 border border-white/25 text-white font-heading font-semibold text-xs sm:text-sm shadow-xl transition-all whitespace-nowrap"
+                  >
+                    <span>{slide.ctaPrimary}</span>
+                    <span className="animate-cta-pulse w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-fgif-amber text-slate-950 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                      <ArrowRight size={14} className="sm:w-4 sm:h-4" />
+                    </span>
+                  </a>
 
+                  {/* Animated Donate Button - Mobile Only */}
+                  <motion.button
+                    type="button"
+                    onClick={onOpenDonate}
+                    animate={{
+                      scale: [1, 1.03, 1, 1.03, 1, 1],
+                      boxShadow: [
+                        "0px 0px 0px 0px rgba(163, 59, 73, 0)", 
+                        "0px 0px 15px 4px rgba(163, 59, 73, 0.6)", 
+                        "0px 0px 0px 0px rgba(163, 59, 73, 0)"
+                      ]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      repeatDelay: 1,
+                      ease: "easeInOut"
+                    }}
+                    className="sm:hidden flex-1 inline-flex justify-center items-center gap-1.5 px-4 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-xs shadow-lg shadow-fgif-crimson/25 relative overflow-hidden whitespace-nowrap"
+                  >
+                    {/* Subtle Shimmer Sweep */}
+                    <motion.span
+                      className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
+                      animate={{ x: ['-100%', '200%'] }}
+                      transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+                    />
+                    
+                    <Heart size={14} fill="currentColor" className="relative z-10" />
+                    <span className="relative z-10">Donate</span>
+                  </motion.button>
+                </div>
+
+                {/* Row 2: Stats */}
                 <div className="animate-hero-blur delay-6 flex items-center gap-3.5">
                   <div>
                     <p className="font-heading font-bold text-lg leading-none text-white">
@@ -1726,6 +1765,7 @@ function Hero({
                     <p className="text-xs text-white/75 mt-1">{slide.statLabel}</p>
                   </div>
                 </div>
+
               </div>
             </motion.div>
           </AnimatePresence>
@@ -5569,6 +5609,7 @@ export default function App() {
         <Hero
           onInteract={() => setNavForceHidden(true)}
           onOpenAnniversary={() => setAnniversaryOpen(true)}
+          onOpenDonate={() => setDonateOpen(true)}
         />
         <About />
         <Objectives />
