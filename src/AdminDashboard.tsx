@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  LayoutDashboard, 
   Settings, 
   TrendingUp, 
   MousePointerClick, 
@@ -15,7 +14,6 @@ import {
   Search,
   CheckCircle2,
   Activity,
-  ShieldCheck,
   Check,
   Trash
 } from 'lucide-react';
@@ -31,28 +29,27 @@ type Notification = {
 export default function AdminDashboard() {
   // --- AUTH STATE ---
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loginStep, setLoginStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [authCode, setAuthCode] = useState('');
+  const [authError, setAuthError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   // --- DASHBOARD STATE ---
   const [activeTab, setActiveTab] = useState<'overview' | 'settings' | 'notifications'>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   
-  // Analytics State
   const [visits, setVisits] = useState(1245);
   const [donateClicks, setDonateClicks] = useState(86);
 
-  // Settings State
   const [bankName, setBankName] = useState('Access Bank');
   const [accountNumber, setAccountNumber] = useState('0123456789');
   const [accountName, setAccountName] = useState('Fortinova Global Impact Foundation');
   
-  // UI States
   const [isSaving, setIsSaving] = useState(false);
   const [showToast, setShowToast] = useState(false);
 
-  // Notifications State
   const [notifications, setNotifications] = useState<Notification[]>([
     { id: '1', type: 'visit', message: 'New user visited from Lagos, Nigeria', timestamp: new Date(Date.now() - 1000 * 60 * 2), read: false },
     { id: '2', type: 'donate', message: 'User clicked the "Donate" button', timestamp: new Date(Date.now() - 1000 * 60 * 15), read: false },
@@ -71,10 +68,30 @@ export default function AdminDashboard() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoggingIn(true);
+    setAuthError('');
+    
     setTimeout(() => {
-      setIsAuthenticated(true);
       setIsLoggingIn(false);
-    }, 800);
+      if (email && password) {
+        setLoginStep(2);
+      }
+    }, 1000); 
+  };
+
+  const handleVerifyCode = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoggingIn(true);
+    setAuthError('');
+
+    setTimeout(() => {
+      setIsLoggingIn(false);
+      // Set your specific password here. (Make sure to match the case)
+      if (authCode === 'FORT2026') {
+        setIsAuthenticated(true);
+      } else {
+        setAuthError('Invalid authentication code. Please try again.');
+      }
+    }, 1000);
   };
 
   const handleSave = () => {
@@ -100,7 +117,7 @@ export default function AdminDashboard() {
     else setVisits(prev => prev + 1);
   };
 
-  // --- RENDER LOGIN ---
+  // --- RENDER LOGIN SCREEN ---
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 relative overflow-hidden font-sans">
@@ -108,51 +125,102 @@ export default function AdminDashboard() {
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-green-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          key={loginStep}
+          initial={{ opacity: 0, x: loginStep === 2 ? 20 : -20 }}
+          animate={{ opacity: 1, x: 0 }}
           className="bg-white/10 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl w-full max-w-sm relative z-10"
         >
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 bg-gradient-to-br from-purple-600 to-purple-400 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-500/30">
-              <ShieldCheck className="text-white" size={28} />
-            </div>
-            <h2 className="text-2xl font-bold text-white">Admin Portal</h2>
-            <p className="text-sm text-slate-400 mt-1">Secure access to Fortinova</p>
+          <div className="text-center mb-8 flex flex-col items-center">
+            <img 
+              src="/src/assets/logo.png" 
+              alt="Fortinova Logo" 
+              className="w-16 h-16 object-contain mb-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]" 
+            />
+            <h2 className="text-2xl font-bold text-white">
+              {loginStep === 1 ? 'Admin Portal' : 'Two-Factor Auth'}
+            </h2>
+            <p className="text-sm text-slate-400 mt-1">
+              {loginStep === 1 ? 'Enter your credentials' : 'Enter the 6-digit code'}
+            </p>
           </div>
+
+          {authError && (
+            <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold text-center">
+              {authError}
+            </div>
+          )}
           
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Email</label>
-              <input 
-                type="email" 
-                required
-                placeholder="admin@fortinova.org"
-                onChange={(e) => setEmail(e.target.value)} 
-                className="w-full p-3.5 bg-slate-900/50 border border-slate-700 text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:outline-none transition-all placeholder:text-slate-600" 
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Password</label>
-              <input 
-                type="password" 
-                required
-                placeholder="••••••••"
-                onChange={(e) => setPassword(e.target.value)} 
-                className="w-full p-3.5 bg-slate-900/50 border border-slate-700 text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:outline-none transition-all placeholder:text-slate-600" 
-              />
-            </div>
-            <button 
-              type="submit" 
-              disabled={isLoggingIn}
-              className="w-full bg-purple-600 hover:bg-purple-700 text-white p-3.5 rounded-xl font-bold transition-all shadow-lg shadow-purple-500/25 flex justify-center items-center h-[52px]"
-            >
-              {isLoggingIn ? (
-                <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" />
-              ) : (
-                'Sign In'
-              )}
-            </button>
-          </form>
+          {loginStep === 1 ? (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Email</label>
+                <input 
+                  type="email" 
+                  required
+                  placeholder="admin@fortinova.org"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)} 
+                  className="w-full p-3.5 bg-slate-900/50 border border-slate-700 text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:outline-none transition-all placeholder:text-slate-600" 
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider">Password</label>
+                <input 
+                  type="password" 
+                  required
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)} 
+                  className="w-full p-3.5 bg-slate-900/50 border border-slate-700 text-white rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:outline-none transition-all placeholder:text-slate-600" 
+                />
+              </div>
+              <button 
+                type="submit" 
+                disabled={isLoggingIn}
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white p-3.5 rounded-xl font-bold transition-all shadow-lg shadow-purple-500/25 flex justify-center items-center h-[52px]"
+              >
+                {isLoggingIn ? (
+                  <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" />
+                ) : (
+                  'Continue'
+                )}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleVerifyCode} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-300 mb-1.5 uppercase tracking-wider text-center">Authentication Code</label>
+                <input 
+                  type="text" 
+                  required
+                  maxLength={12} // Increased length to fit the password
+                  placeholder="Enter secure code"
+                  value={authCode}
+                  onChange={(e) => setAuthCode(e.target.value.toUpperCase())} // Auto-uppercase for easier typing
+                  className="w-full p-3.5 bg-slate-900/50 border border-slate-700 text-white text-center tracking-[0.2em] text-lg font-mono rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent focus:outline-none transition-all placeholder:text-slate-600 placeholder:tracking-normal placeholder:text-sm" 
+                />
+                <p className="text-[10px] text-slate-500 text-center mt-2">Enter the code from your authenticator app.</p>
+              </div>
+              <button 
+                type="submit" 
+                disabled={isLoggingIn || authCode.length === 0}
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white p-3.5 rounded-xl font-bold transition-all shadow-lg shadow-purple-500/25 flex justify-center items-center h-[52px] disabled:opacity-50"
+              >
+                {isLoggingIn ? (
+                  <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" />
+                ) : (
+                  'Verify & Sign In'
+                )}
+              </button>
+              <button 
+                type="button"
+                onClick={() => { setLoginStep(1); setAuthCode(''); setAuthError(''); }}
+                className="w-full text-xs text-slate-400 hover:text-white transition-colors mt-2"
+              >
+                Back to Login
+              </button>
+            </form>
+          )}
         </motion.div>
       </div>
     );
@@ -230,7 +298,6 @@ export default function AdminDashboard() {
       {/* MAIN CONTENT */}
       <main className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         
-        {/* TOP BAR */}
         <header className="bg-white border-b border-slate-200 h-16 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shrink-0">
           <div className="flex items-center gap-4">
             <button className="lg:hidden text-slate-600 p-1.5 hover:bg-slate-100 rounded-md transition-colors" onClick={() => setSidebarOpen(true)}>
@@ -266,11 +333,9 @@ export default function AdminDashboard() {
           </div>
         </header>
 
-        {/* PAGE CONTENT */}
         <div className="p-4 sm:p-8 flex-1 overflow-y-auto">
           
           <AnimatePresence mode="wait">
-            {/* OVERVIEW TAB */}
             {activeTab === 'overview' && (
               <motion.div 
                 key="overview"
@@ -284,8 +349,8 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Users size={20} />
@@ -298,7 +363,7 @@ export default function AdminDashboard() {
                     <p className="text-2xl sm:text-3xl font-black text-slate-900">{visits.toLocaleString()}</p>
                   </div>
 
-                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <MousePointerClick size={20} />
@@ -307,22 +372,22 @@ export default function AdminDashboard() {
                         <TrendingUp size={12} /> +5%
                       </span>
                     </div>
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Donate Clicks</h3>
-                    <p className="text-3xl font-black text-slate-900">{donateClicks.toLocaleString()}</p>
+                    <h3 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Donate Clicks</h3>
+                    <p className="text-2xl sm:text-3xl font-black text-slate-900">{donateClicks.toLocaleString()}</p>
                   </div>
 
-                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Activity size={20} />
                       </div>
                       <span className="text-[11px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-md">Healthy</span>
                     </div>
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">System Status</h3>
-                    <p className="text-3xl font-black text-slate-900">Online</p>
+                    <h3 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">System Status</h3>
+                    <p className="text-2xl sm:text-3xl font-black text-slate-900">Online</p>
                   </div>
 
-                  <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                  <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <TrendingUp size={20} />
@@ -331,8 +396,8 @@ export default function AdminDashboard() {
                         <TrendingUp size={12} /> +2.1%
                       </span>
                     </div>
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Conversion Rate</h3>
-                    <p className="text-3xl font-black text-slate-900">
+                    <h3 className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Conversion Rate</h3>
+                    <p className="text-2xl sm:text-3xl font-black text-slate-900">
                       {((donateClicks / visits) * 100).toFixed(1)}%
                     </p>
                   </div>
@@ -379,7 +444,6 @@ export default function AdminDashboard() {
               </motion.div>
             )}
 
-            {/* NOTIFICATIONS TAB */}
             {activeTab === 'notifications' && (
               <motion.div 
                 key="notifications"
@@ -449,7 +513,6 @@ export default function AdminDashboard() {
               </motion.div>
             )}
 
-            {/* SETTINGS TAB */}
             {activeTab === 'settings' && (
               <motion.div 
                 key="settings"
@@ -541,7 +604,6 @@ export default function AdminDashboard() {
         </div>
       </main>
 
-      {/* SUCCESS TOAST NOTIFICATION */}
       <AnimatePresence>
         {showToast && (
           <motion.div 
