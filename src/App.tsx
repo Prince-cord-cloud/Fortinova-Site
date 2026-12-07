@@ -137,6 +137,15 @@ if (typeof window !== 'undefined') {
         scroll-margin-top: 150px;
       }
     }
+    @keyframes donate-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); transform: scale(1); }
+      50%  { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); transform: scale(1.03); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); transform: scale(1); }
+    }
+    .donate-highlight {
+      animation: donate-pulse 0.9s ease-in-out 2;
+      border-radius: 1rem;
+    }
   `;
   document.head.appendChild(style);
 }
@@ -1034,9 +1043,9 @@ const programmes = [
   },
 {
     tag: 'Specialised Support',
-    title: 'Simplify',
+    title: 'Specify',
     subtitle: 'Restoring hope for those often left behind',
-    desc: 'For people with disabilities, those in incarceration, and other specialised groups, Simplify challenges the idea that life is limited — affirming that every person can still dream, grow and fulfil purpose.',
+    desc: 'For people with disabilities, those in incarceration, and other specialised groups, Specify challenges the idea that life is limited — affirming that every person can still dream, grow and fulfil purpose.',
     impact: 'Inception — Launching Soon',
     link: '#contact',
     accent: 'bg-fgif-amber',
@@ -1064,12 +1073,10 @@ const navLinks = [
       { label: 'Executive Leadership', href: '#executives' },
       { label: 'Leadership Voices', href: '#leadership-voices' },
       { label: 'Who We Serve', href: '#who-we-serve' },
+      { label: 'Objectives', href: '#objectives' },
     ]
   },
-  { label: 'Objectives', href: '#objectives' },
   { label: 'Programmes', href: '#programmes' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Values', href: '#values' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -1092,9 +1099,11 @@ const stagger = {
 function Navbar({
   forceHidden = false,
   onScrollUp,
+  onOpenDonate,
 }: {
   forceHidden?: boolean;
   onScrollUp?: () => void;
+  onOpenDonate?: () => void;
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -1279,6 +1288,16 @@ className={`relative z-40 transition-colors duration-300 ${
               </div>
             </a>
 
+            <button
+              type="button"
+              onClick={onOpenDonate}
+              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fgif-crimson hover:bg-fgif-crimson/90 text-white font-heading font-semibold text-sm shadow-lg shadow-fgif-crimson/25 transition-all"
+              aria-label="Donate to Fortinova"
+            >
+              <Heart size={14} fill="currentColor" />
+              Donate
+            </button>
+
             <a
               href="#about"
               className="hidden xl:inline-flex group items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-fgif-amber text-slate-950 font-heading font-semibold text-sm shadow-lg hover:brightness-105 transition-all"
@@ -1359,6 +1378,17 @@ className={`relative z-40 transition-colors duration-300 ${
                   </div>
                 ))}
                 <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      onOpenDonate?.();
+                    }}
+                    className="inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-full bg-fgif-crimson text-white font-heading font-semibold text-sm shadow-md shadow-fgif-crimson/25 hover:brightness-110 transition"
+                  >
+                    <Heart size={15} fill="currentColor" />
+                    Donate Now
+                  </button>
                   <a href="tel:+2349078957337" className="text-sm font-semibold text-fgif-green-dark">
                     (+234) 90-789-57337
                   </a>
@@ -3220,7 +3250,7 @@ function Programmes() {
           {programmes.map((p) => {
             const ctaLabel = p.link.startsWith('http')
               ? 'Watch Video'
-              : p.title === 'Simplify'
+              : p.title === 'Specify'
               ? 'Contact Us'
               : 'Get Help';
 
@@ -4018,7 +4048,7 @@ const journeyMilestones = [
       'AI literacy for youth & women',
     ],
     image: journey01,
-    color: '#E6B325',
+    color: '#673187', // Brand Purple (40%)
     navy: '#0A1F3D',
     icon: Cpu,
   },
@@ -4033,7 +4063,7 @@ const journeyMilestones = [
       'Governance structure set',
     ],
     image: journey02,
-    color: '#B8332F', // crimson red
+    color: '#00B83E', // Brand Green (30%)
     navy: '#0A1F3D',
     icon: Building2,
   },
@@ -4048,7 +4078,7 @@ const journeyMilestones = [
       'Family-level impact',
     ],
     image: journey03,
-    color: '#D48A20', // warm amber-ochre
+    color: '#673187', // Brand Purple (40%)
     navy: '#0A1F3D',
     icon: Users,
   },
@@ -4063,7 +4093,7 @@ const journeyMilestones = [
       'Early intervention model',
     ],
     image: journey04,
-    color: '#1E7D4F', // emerald green
+    color: '#F8B636', // Brand Amber (20%)
     navy: '#0A1F3D',
     icon: GraduationCap,
   },
@@ -4078,7 +4108,7 @@ const journeyMilestones = [
       'Dignity-first model',
     ],
     image: journey05,
-    color: '#1B6FA8', // ocean blue
+    color: '#A63B49', // Brand Crimson (10%)
     navy: '#0A1F3D',
     icon: Heart,
   },
@@ -4093,7 +4123,7 @@ const journeyMilestones = [
       'Crisis support access',
     ],
     image: journey06,
-    color: '#673187', // brand purple
+    color: '#673187', // Brand Purple (40%)
     navy: '#0A1F3D',
     icon: Shield,
   },
@@ -4108,7 +4138,7 @@ const journeyMilestones = [
       'Institutional partnerships',
     ],
     image: journey07,
-    color: '#8B5CF6', // violet
+    color: '#00B83E', // Brand Green (30%)
     navy: '#0A1F3D',
     icon: Handshake,
   },
@@ -4681,9 +4711,15 @@ function JourneyTimeline() {
 }
 
 // ---------- CONTACT ----------
-function Contact() {
-  const [donateOpen, setDonateOpen] = useState(false);
-
+function Contact({
+  donateOpen,
+  onOpenDonate,
+  onCloseDonate,
+}: {
+  donateOpen: boolean;
+  onOpenDonate: () => void;
+  onCloseDonate: () => void;
+}) {
   return (
     <motion.section
       id="contact"
@@ -4761,7 +4797,7 @@ function Contact() {
                   icon: Handshake,
                   title: 'Partner With Us',
                   desc: 'Institutional, government & NGO partnerships.',
-                  href: 'mailto:Fortinovafoundation@gmail.com?subject=Partnership%20Enquiry',
+                  href: 'mailto:Fortinovafoundation@gmail.com?subject=Partnership%20Enquiry&body=Hello%20Fortinova%20Team%2C%0A%0AI%20am%20interested%20in%20partnering%20with%20your%20organization.%20Here%20are%20my%20details%3A%0A%0AName%3A%20%0AAge%3A%20%0ASex%3A%20%0AContact%20Number%3A%20%0AOrganization%2FInstitution%3A%20%0ALocation%3A%20%0A%0AHow%20I%20would%20like%20to%20partner%3A%20%0A%0AThank%20you.',
                   accent: 'from-fgif-amber to-[#ffcf70]',
                   hoverBorder: 'hover:border-fgif-amber/60',
                   hoverGlow: 'group-hover:shadow-fgif-amber/40',
@@ -4776,13 +4812,13 @@ function Contact() {
                   hoverBorder: 'hover:border-fgif-crimson/60',
                   hoverGlow: 'group-hover:shadow-fgif-crimson/40',
                   meta: '100% goes to programmes',
-                  onClick: () => setDonateOpen(true),
+                  onClick: () => onOpenDonate(),
                 },
                 {
                   icon: Users,
                   title: 'Volunteer',
                   desc: 'Give your time, skills or expertise to our work.',
-                  href: 'mailto:Fortinovafoundation@gmail.com?subject=Volunteer%20Application',
+                  href: 'mailto:Fortinovafoundation@gmail.com?subject=Volunteer%20Application&body=Hello%20Fortinova%20Team%2C%0A%0AI%20would%20love%20to%20volunteer%20with%20your%20organization.%20Here%20are%20my%20details%3A%0A%0AName%3A%20%0AAge%3A%20%0ASex%3A%20%0AContact%20Number%3A%20%0AEmail%20Address%3A%20%0AOccupation%2FSkills%3A%20%0ALocation%3A%20%0A%0AWhy%20I%20want%20to%20volunteer%3A%20%0A%0AThank%20you.',
                   accent: 'from-fgif-green to-[#34d36a]',
                   hoverBorder: 'hover:border-fgif-green/60',
                   hoverGlow: 'group-hover:shadow-fgif-green/40',
@@ -4804,6 +4840,7 @@ function Contact() {
                   <motion.a
                     key={c.title}
                     href={c.href}
+                    id={c.title === 'Donate' ? 'donate-card' : undefined}
                     onClick={(e) => {
                       if (c.onClick) {
                         e.preventDefault();
@@ -4868,16 +4905,16 @@ function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -2 }}
-                className="group inline-flex items-center gap-3 px-6 sm:px-8 py-4 rounded-full bg-fgif-amber text-slate-950 font-heading font-semibold shadow-xl shadow-fgif-amber/20 hover:brightness-105 transition-all text-sm sm:text-base justify-center"
+                className="group w-full sm:w-auto inline-flex items-center gap-3 px-5 sm:px-8 py-3.5 sm:py-4 rounded-2xl sm:rounded-full bg-fgif-amber text-slate-950 font-heading font-semibold shadow-xl shadow-fgif-amber/20 hover:brightness-105 transition-all text-sm sm:text-base"
               >
-                <span className="w-8 h-8 rounded-full bg-slate-950 text-fgif-amber flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform">
-                  <Mail size={16} />
+                <span className="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-slate-950 text-fgif-amber flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform">
+                  <Mail size={18} className="sm:w-4 sm:h-4" />
                 </span>
-                <span className="text-left">
-                  <span className="block text-[10px] uppercase tracking-widest opacity-70 font-bold">
+                <span className="text-left flex-1 min-w-0">
+                  <span className="block text-[10px] uppercase tracking-widest opacity-70 font-bold mb-0.5">
                     Email
                   </span>
-                  <span className="block leading-tight">
+                  <span className="block leading-tight break-all text-[13px] sm:text-base">
                     Fortinovafoundation@gmail.com
                   </span>
                 </span>
@@ -4890,16 +4927,18 @@ function Contact() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.05 }}
                 whileHover={{ y: -2 }}
-                className="group inline-flex items-center gap-3 px-6 sm:px-8 py-4 rounded-full bg-fgif-green text-white font-heading font-semibold shadow-xl shadow-fgif-green/20 hover:brightness-110 transition-all text-sm sm:text-base justify-center"
+                className="group w-full sm:w-auto inline-flex items-center gap-3 px-5 sm:px-8 py-3.5 sm:py-4 rounded-2xl sm:rounded-full bg-fgif-green text-white font-heading font-semibold shadow-xl shadow-fgif-green/20 hover:brightness-110 transition-all text-sm sm:text-base"
               >
-                <span className="w-8 h-8 rounded-full bg-white text-fgif-green flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform">
-                  <Phone size={16} />
+                <span className="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white text-fgif-green flex items-center justify-center shrink-0 group-hover:rotate-6 transition-transform">
+                  <Phone size={18} className="sm:w-4 sm:h-4" />
                 </span>
-                <span className="text-left">
-                  <span className="block text-[10px] uppercase tracking-widest opacity-70 font-bold">
+                <span className="text-left flex-1 min-w-0">
+                  <span className="block text-[10px] uppercase tracking-widest opacity-70 font-bold mb-0.5">
                     Call / WhatsApp
                   </span>
-                  <span className="block leading-tight">(+234) 90-789-57337</span>
+                  <span className="block leading-tight text-[13px] sm:text-base">
+                    (+234) 90-789-57337
+                  </span>
                 </span>
               </motion.a>
             </div>
@@ -4913,7 +4952,7 @@ function Contact() {
         </div>
       </div>
 
-      <DonationModal open={donateOpen} onClose={() => setDonateOpen(false)} />
+      <DonationModal open={donateOpen} onClose={onCloseDonate} />
     </motion.section>
   );
 }
@@ -5155,6 +5194,7 @@ export default function App() {
   const [anniversaryOpen, setAnniversaryOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [evolutionOpen, setEvolutionOpen] = useState(false);
+  const [donateOpen, setDonateOpen] = useState(false);
 
   useEffect(() => {
     const MIN_DISPLAY_MS = 1000; // loader stays up at least 1 second
@@ -5209,6 +5249,7 @@ export default function App() {
       <Navbar
         forceHidden={navForceHidden}
         onScrollUp={() => setNavForceHidden(false)}
+        onOpenDonate={() => setDonateOpen(true)}
       />
       <main>
         <Hero
@@ -5218,10 +5259,18 @@ export default function App() {
         <About />
         <Objectives />
         <Programmes />
-        <JourneyTimeline />
-        <Values />
+        <div className="hidden lg:block">
+          <JourneyTimeline />
+        </div>
+        <div className="hidden lg:block">
+          <Values />
+        </div>
         <DirectorQuote />
-        <Contact />
+        <Contact
+          donateOpen={donateOpen}
+          onOpenDonate={() => setDonateOpen(true)}
+          onCloseDonate={() => setDonateOpen(false)}
+        />
       </main>
       <Footer />
 
@@ -5233,6 +5282,11 @@ export default function App() {
       <BrandEvolutionModal
         open={evolutionOpen}
         onClose={() => setEvolutionOpen(false)}
+      />
+
+      <DonationModal
+        open={donateOpen}
+        onClose={() => setDonateOpen(false)}
       />
     </div>
   );
