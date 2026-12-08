@@ -89,6 +89,7 @@ import anniversaryVideo from './assets/video/ANNIVERSARY VIDEO.mp4';
 import personMarvellous from './assets/people/marvellous.jpg';
 import personLaraba from './assets/people/laraba.jpg';
 import personTunani from './assets/people/tunani.jpg';
+import personEmmanuel from './assets/people/emmanuel.jpg'; // Added Emmanuel
 
 //Executives Images 
 import personFavour from './assets/people/favour.jpg';
@@ -4029,6 +4030,13 @@ const leaderQuotes = [
     image: personFavour,
     quote:
       'Real change begins when ideas meet action. Through innovation, strategic partnerships and community-led design, we are turning bold visions into programmes that change lives — one family, one caregiver, one young mind at a time.',
+  },
+  {
+    name: 'Emmanuel Osita',
+    role: 'Director, UN SDG Youth Awareness Campaign, NG',
+    image: personEmmanuel,
+    quote:
+      'I’ve had the opportunity of volunteering with the organization as a trainer, to empower young people with 21st century digital skills, and I must commend their work at impacting the lives of people.',
   },
 ];
 
