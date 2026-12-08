@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import logo from './assets/logo.png';
 import { 
   Settings, 
   TrendingUp, 
@@ -132,7 +133,7 @@ export default function AdminDashboard() {
         >
           <div className="text-center mb-8 flex flex-col items-center">
             <img 
-              src="/src/assets/logo.png" 
+              src={logo} 
               alt="Fortinova Logo" 
               className="w-16 h-16 object-contain mb-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]" 
             />
@@ -245,7 +246,7 @@ export default function AdminDashboard() {
         <div className="p-6 flex items-center justify-between border-b border-slate-800/50">
           <div className="flex items-center gap-3">
             <img 
-              src="/src/assets/logo.png" 
+              src={logo} 
               alt="Fortinova Logo" 
               className="w-10 h-10 object-contain drop-shadow-md" 
             />
